@@ -23,6 +23,10 @@ ITcSmTreeItem tasks = _sysMan.LookupTreeItem("TIRT");
 ITcSmTreeItem tTask = tasks.CreateChild(taskName, 0, null, null);
 ```
 
+So you can see the first operation, LookupTreeItem allows you to move around the project the path can be more complex than "TIRT", "for example "TIIC^EtherCATMaster^EK1100" you can find a list of the head pathways [here](https://infosys.beckhoff.com/content/1033/tc3_automationinterface/242772107.html?id=6510770006541543868).
+
+While the second CreateChild, adds a Tree Item to the Tree Item on which its called, so in this case we navigate to the Task Tree Item and create a child, which adds a task to the project.
+
 Behind each Tree ITem is a XML config file, all data on the Tree ITem is stored there. Each Tree Item allows you to Consume (overwrite) the XML with new data and Produce (return current) XML for manipulation. 
 
 A sample of the XML for a Task is given here:
@@ -126,3 +130,5 @@ This Produces the following:
 ``` 
 
 As you can see there is a large amount of information just on a Task Tree Item.
+
+
